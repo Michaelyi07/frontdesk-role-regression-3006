@@ -1,0 +1,30 @@
+# 内置角色矩阵种子（本单范围逐字）：front_desk（前台接待，site 级）
+# allowed: 允许项（期望 200）；forbidden: 禁止项（期望 403）。
+# scope 含义：site=本会所数据范围；org=本集团范围；self=本人数据范围。
+roles:
+  front_desk:
+    title: 前台接待
+    level: site
+    allowed:
+      - {code: front.visitor.read, scope: site}
+      - {code: front.visitor.write, scope: site}
+      - {code: front.checkin.write, scope: site}
+      - {code: space.booking.read, scope: site}
+      - {code: space.booking.write, scope: site}
+      - {code: event.read, scope: site}
+      - {code: crm.member.read_basic, scope: site}
+      - {code: kb.article.read, scope: org}
+      - {code: ai.assistant.use, scope: self}
+    forbidden:
+      - crm.member.read
+      - crm.member.write
+      - crm.contact.read_sensitive
+      - crm.export
+      - opp.demand.read
+      - lead.prospect.read
+      - dash.site.read
+      - dash.exec.read
+      - iam.user.read
+      - iam.role.assign
+      - sys.config.manage
+      - audit.log.read
